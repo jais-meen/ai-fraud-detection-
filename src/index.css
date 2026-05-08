@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* TruthLens 2.0 — Hybrid Trust Shield + Modern Gradient theme */
+    --background: 218 60% 13%;          /* dark navy #0B1E3A */
+    --foreground: 210 40% 98%;
+
+    --surface: 218 50% 17%;             /* lighter navy card bg */
+    --surface-elevated: 219 45% 22%;
+
+    --card: 218 50% 17%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 218 50% 17%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 224 76% 48%;             /* deep blue #1D4ED8 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 60%;
+
+    --secondary: 219 40% 25%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 218 35% 22%;
+    --muted-foreground: 217 20% 70%;
+
+    --accent: 270 70% 60%;              /* purple */
+    --accent-foreground: 0 0% 100%;
+
+    --cyan: 190 95% 55%;
+    --cyan-foreground: 218 60% 13%;
+
+    --success: 142 100% 45%;            /* neon green #00E676 */
+    --success-foreground: 218 60% 13%;
+
+    --danger: 0 100% 65%;               /* red #FF4D4F */
+    --danger-foreground: 0 0% 100%;
+
+    --warning: 38 95% 55%;
+    --warning-foreground: 218 60% 13%;
+
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 219 40% 28%;
+    --input: 219 40% 28%;
+    --ring: 224 76% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(224 76% 48%), hsl(270 70% 55%), hsl(190 95% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(218 60% 13%) 0%, hsl(224 60% 18%) 50%, hsl(260 50% 20%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(218 50% 17% / 0.9), hsl(219 45% 22% / 0.7));
+    --gradient-success: linear-gradient(135deg, hsl(142 100% 45%), hsl(160 90% 50%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 100% 65%), hsl(340 95% 55%));
+    --gradient-text: linear-gradient(135deg, hsl(190 95% 65%), hsl(270 80% 70%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(224 76% 48% / 0.4);
+    --shadow-card: 0 8px 32px hsl(218 80% 5% / 0.5);
+    --shadow-success: 0 0 30px hsl(142 100% 45% / 0.5);
+    --shadow-danger: 0 0 30px hsl(0 100% 65% / 0.5);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* same as root — app is dark-first */
+    --background: 218 60% 13%;
+    --foreground: 210 40% 98%;
+    --card: 218 50% 17%;
+    --card-foreground: 210 40% 98%;
+    --popover: 218 50% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 219 40% 25%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 218 35% 22%;
+    --muted-foreground: 217 20% 70%;
+    --accent: 270 70% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 219 40% 28%;
+    --input: 219 40% 28%;
+    --ring: 224 76% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    background-image:
+      radial-gradient(circle at 20% 0%, hsl(224 76% 48% / 0.15), transparent 50%),
+      radial-gradient(circle at 80% 100%, hsl(270 70% 55% / 0.12), transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-hero { background: var(--gradient-hero); }
+  .glass {
+    background: hsl(var(--surface) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .glow-primary { box-shadow: var(--shadow-glow); }
+  .glow-success { box-shadow: var(--shadow-success); }
+  .glow-danger { box-shadow: var(--shadow-danger); }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+  .scanning-line::after {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--cyan)), transparent);
+    box-shadow: 0 0 12px hsl(var(--cyan));
+    animation: scan 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.4); }
+    50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.8); }
+  }
+  .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float { animation: float 4s ease-in-out infinite; }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up { animation: slide-up 0.5s ease-out; }
+  }
